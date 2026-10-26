@@ -100,9 +100,9 @@ def clear_cache():
 
 @app.errorhandler(RedisError)
 def handle_redis_error(exc):
-    app.logger.exception("Redis operation failed; verify the configured Redis service.")
+    app.logger.exception("Redis operation failed, verify the configured Redis service.")
     db.session.rollback()
-    return jsonify({"error": "Redis is unavailable or incompatible; check the Redis service and URL."}), 503
+    return jsonify({"error": "Redis is unavailable or incompatible, check the Redis service and URL."}), 503
 
 
 def parse_trek_data(data, existing=None):
