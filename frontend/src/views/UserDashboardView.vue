@@ -11,7 +11,7 @@
     <div class="row g-4">
       <div class="col-lg-8">
         <div class="card border-0 shadow-sm mb-4"><div class="card-body">
-          <h2 class="h5">Explore open treks</h2>
+          <h2 class="h5">Explore open treks, Enjoy the outdoors</h2>
           <form class="row g-2 mb-3" @submit.prevent="searchTreks">
             <div class="col-md-5"><input v-model.trim="filters.q" class="form-control" placeholder="Search trek or location" /></div>
             <div class="col-md-3"><input v-model.trim="filters.location" class="form-control" placeholder="Location" /></div>

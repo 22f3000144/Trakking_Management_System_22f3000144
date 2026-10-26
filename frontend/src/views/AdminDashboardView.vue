@@ -39,7 +39,7 @@
               </div>
               <div class="d-flex gap-2">
                 <button class="btn btn-success" :disabled="busy">{{ editingTrekId ? 'Save trek changes' : 'Add trek for approval' }}</button>
-                <button v-if="editingTrekId" type="button" class="btn btn-outline-secondary" @click="resetTrekForm">Cancel</button>
+                <button v-if="editingTrekId" type="button" class="btn btn-outline-secondary" @click="resetTrekForm">:Cancel:</button>
               </div>
             </form>
           </div>

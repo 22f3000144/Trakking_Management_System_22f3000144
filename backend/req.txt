@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+Flask-JWT-Extended
+Flask-CORS
+redis>=4.5.2,<6
+celery
+Flask-Caching
