@@ -4,6 +4,8 @@ import io
 from datetime import date, datetime, time, timedelta
 from unittest.mock import patch
 
+from sqlalchemy import create_engine
+
 from app import app, initialize_database, seed_admin
 from flask_jwt_extended import create_access_token
 from models import Booking, ExportJob, Trek, User, db
@@ -19,6 +21,10 @@ class TrekkingApiTests(unittest.TestCase):
             CACHE_TYPE="SimpleCache",
         )
         with app.app_context():
+            for engine in db.engines.values():
+                engine.dispose()
+            db.engines[None] = create_engine("sqlite://")
+            app.extensions.pop("database_initialized", None)
             db.drop_all()
             db.create_all()
             admin = seed_admin()
@@ -97,6 +103,42 @@ class TrekkingApiTests(unittest.TestCase):
         self.assertEqual(response.json["role"], "user")
         self.assertIn("access_token", response.json)
 
+    def test_trekker_can_update_date_of_birth_and_blood_group(self):
+        response = self.client.put(
+            "/api/auth/profile",
+            headers=self.user_headers,
+            json={"date_of_birth": "1995-04-12", "blood_group": "ab+"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["date_of_birth"], "1995-04-12")
+        self.assertEqual(response.json["blood_group"], "AB+")
+
+        updated = self.client.get("/api/auth/profile", headers=self.user_headers)
+        self.assertEqual(updated.json["date_of_birth"], "1995-04-12")
+        self.assertEqual(updated.json["blood_group"], "AB+")
+
+    def test_profile_rejects_invalid_date_of_birth_and_blood_group(self):
+        invalid_date = self.client.put(
+            "/api/auth/profile",
+            headers=self.user_headers,
+            json={"date_of_birth": "not-a-date"},
+        )
+        self.assertEqual(invalid_date.status_code, 400)
+
+        future_date = self.client.put(
+            "/api/auth/profile",
+            headers=self.user_headers,
+            json={"date_of_birth": (date.today() + timedelta(days=1)).isoformat()},
+        )
+        self.assertEqual(future_date.status_code, 400)
+
+        invalid_group = self.client.put(
+            "/api/auth/profile",
+            headers=self.user_headers,
+            json={"blood_group": "XYZ"},
+        )
+        self.assertEqual(invalid_group.status_code, 400)
+
     def test_login_initializes_database_when_started_without_python_main(self):
         with app.app_context():
             db.drop_all()
@@ -108,6 +150,26 @@ class TrekkingApiTests(unittest.TestCase):
         })
 
         self.assertEqual(response.status_code, 401)
+        with app.app_context():
+            self.assertEqual(User.query.filter_by(role="admin").count(), 1)
+
+    def test_auth_recreates_missing_tables_when_initialization_was_cached(self):
+        with app.app_context():
+            db.drop_all()
+            app.extensions["database_initialized"] = True
+
+        registration = self.client.post("/api/auth/register", json={
+            "name": "New Trekker",
+            "email": "new-trekker@example.com",
+            "password": "password123",
+        })
+        self.assertEqual(registration.status_code, 201)
+
+        login = self.client.post("/api/auth/login", json={
+            "email": "new-trekker@example.com",
+            "password": "password123",
+        })
+        self.assertEqual(login.status_code, 200)
         with app.app_context():
             self.assertEqual(User.query.filter_by(role="admin").count(), 1)
 

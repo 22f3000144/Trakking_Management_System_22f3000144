@@ -3,7 +3,8 @@
     <header class="navbar navbar-expand bg-white border-bottom sticky-top">
       <div class="container">
         <RouterLink class="navbar-brand fw-bold text-success" :to="user ? dashboardPath : '/register'">
-          SangSafar <span class="text-secondary fw-normal">Trekking</span>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>SangSafar</span> <span class="brand-tagline fw-normal">Trekking</span>
         </RouterLink>
         <div v-if="user" class="d-flex align-items-center gap-3">
           <span class="small text-secondary">{{ user.name }} · {{ roleLabel }}</span>
@@ -52,7 +53,7 @@ const statCards = computed(() => [
   { label: 'Bookings', value: dashboard.value.total_bookings || 0 },
 ])
 const auth = reactive({ name: '', email: '', password: '' })
-const profile = reactive({ name: '', email: '', phone: '' })
+const profile = reactive({ name: '', email: '', phone: '', date_of_birth: '', blood_group: '' })
 const trekForm = reactive({
   name: '', location: '', description: '', difficulty: 'Moderate',
   duration_days: 1, total_slots: 10, start_date: '', end_date: '',
@@ -276,7 +277,12 @@ async function cancelBooking(booking) {
 
 async function saveProfile() {
   try {
-    await api.put('/auth/profile', { name: profile.name, phone: profile.phone })
+    await api.put('/auth/profile', {
+      name: profile.name,
+      phone: profile.phone,
+      date_of_birth: profile.date_of_birth,
+      blood_group: profile.blood_group,
+    })
     notify('Profile updated.')
     await loadDashboard()
   } catch (error) { notify(explainError(error), 'error') }
@@ -316,7 +322,7 @@ onMounted(() => {
 </script>
 
 <style>
-body { background: #f5f7f5; color: #24332d; }
+body { background: var(--bs-body-bg); color: var(--bs-body-color); }
 .app-shell { min-height: 100vh; }
 .status-select { width: 150px; }
 .slots-input { width: 100px; }

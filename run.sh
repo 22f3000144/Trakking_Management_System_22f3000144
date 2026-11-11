@@ -5,8 +5,10 @@ cd "$ROOT_DIR"
 
 if [[ -x "$ROOT_DIR/.venv/Scripts/python.exe" ]]; then
     PYTHON="$ROOT_DIR/.venv/Scripts/python.exe"
-else
+elif [[ -x "$ROOT_DIR/.venv/bin/python" ]]; then
     PYTHON="$ROOT_DIR/.venv/bin/python"
+else
+    PYTHON=python
 fi
 
 export PYTHONPATH="$ROOT_DIR/backend${PYTHONPATH:+:$PYTHONPATH}"

@@ -54,6 +54,19 @@
           <form class="vstack gap-2" @submit.prevent="saveProfile">
             <input v-model.trim="profile.name" class="form-control" required aria-label="Name" />
             <input v-model.trim="profile.phone" class="form-control" placeholder="Phone" aria-label="Phone" />
+            <label class="small">
+              Date of birth
+              <input v-model="profile.date_of_birth" class="form-control mt-1" type="date" aria-label="Date of birth" />
+            </label>
+            <label class="small">
+              Blood group
+              <select v-model="profile.blood_group" class="form-select mt-1" aria-label="Blood group">
+                <option value="">Select blood group</option>
+                <option v-for="group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']" :key="group" :value="group">
+                  {{ group }}
+                </option>
+              </select>
+            </label>
             <div class="small text-secondary">{{ profile.email }}</div>
             <button class="btn btn-outline-secondary btn-sm">Save profile</button>
           </form>

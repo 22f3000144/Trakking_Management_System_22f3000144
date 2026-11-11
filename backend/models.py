@@ -17,6 +17,8 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False, index=True)
     phone = db.Column(db.String(30))
+    date_of_birth = db.Column(db.Date)
+    blood_group = db.Column(db.String(3))
     is_active = db.Column(db.Boolean, default=True, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
 

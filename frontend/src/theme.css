@@ -1,0 +1,253 @@
+:root {
+  color-scheme: light;
+  --ice-silver: #DDE3E8;
+  --deep-aubergine: #3A0F34;
+  --marigold: #EAAA00;
+  --surface: #F7F9FA;
+  --muted-aubergine: #756874;
+  --bs-primary: var(--deep-aubergine);
+  --bs-primary-rgb: 58, 15, 52;
+  --bs-success: var(--deep-aubergine);
+  --bs-success-rgb: 58, 15, 52;
+  --bs-success-text-emphasis: var(--deep-aubergine);
+  --bs-success-bg-subtle: var(--ice-silver);
+  --bs-success-border-subtle: var(--deep-aubergine);
+  --bs-warning: var(--marigold);
+  --bs-warning-rgb: 234, 170, 0;
+  --bs-body-bg: var(--ice-silver);
+  --bs-body-color: var(--deep-aubergine);
+  --bs-border-color: rgba(58, 15, 52, 0.2);
+  --bs-secondary-color: var(--muted-aubergine);
+  --bs-tertiary-bg: var(--surface);
+  --bs-link-color: var(--deep-aubergine);
+  --bs-link-hover-color: var(--deep-aubergine);
+  --bs-focus-ring-color: rgba(234, 170, 0, 0.4);
+  --bs-form-valid-color: var(--deep-aubergine);
+  --bs-form-valid-border-color: var(--deep-aubergine);
+}
+
+.navbar.bg-white {
+  background-color: rgba(247, 249, 250, 0.94) !important;
+  border-color: rgba(58, 15, 52, 0.12) !important;
+  backdrop-filter: blur(14px);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: url('/logo.png') right 6vw center / min(58vw, 42rem) auto no-repeat;
+  content: '';
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+body {
+  isolation: isolate;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: -0.035em;
+}
+
+.brand-mark {
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  flex: 0 0 auto;
+  background: url('/logo.png') center / contain no-repeat;
+}
+
+.brand-tagline {
+  color: var(--marigold);
+  margin-left: 0.35rem;
+  letter-spacing: 0;
+}
+
+.app-shell main {
+  min-height: calc(100vh - 9rem);
+}
+
+.app-shell main .row.align-items-center.g-5 > div:first-child {
+  position: relative;
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
+  border-left: 2px solid var(--marigold);
+}
+
+.app-shell main .row.align-items-center.g-5 > div:first-child > p:first-child,
+.app-shell main section > .d-flex > div > p:first-child {
+  color: var(--deep-aubergine) !important;
+  letter-spacing: 0.16em;
+}
+
+.app-shell h1,
+.app-shell h2,
+.app-shell h3 {
+  letter-spacing: -0.035em;
+}
+
+.app-shell main .row.align-items-center.g-5 h1 {
+  max-width: 13ch;
+  line-height: 1.04;
+}
+
+.app-shell .lead {
+  max-width: 36rem;
+  line-height: 1.75;
+}
+
+.btn-success {
+  --bs-btn-color: var(--ice-silver);
+  --bs-btn-bg: var(--deep-aubergine);
+  --bs-btn-border-color: var(--deep-aubergine);
+  --bs-btn-hover-color: var(--ice-silver);
+  --bs-btn-hover-bg: var(--deep-aubergine);
+  --bs-btn-hover-border-color: var(--marigold);
+  --bs-btn-focus-shadow-rgb: 234, 170, 0;
+  --bs-btn-hover-transform: translateY(-1px);
+  --bs-btn-active-color: var(--ice-silver);
+  --bs-btn-active-bg: var(--deep-aubergine);
+  --bs-btn-active-border-color: var(--marigold);
+  --bs-btn-disabled-color: var(--ice-silver);
+  --bs-btn-disabled-bg: var(--deep-aubergine);
+  --bs-btn-disabled-border-color: var(--deep-aubergine);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--deep-aubergine);
+  --bs-btn-border-color: var(--deep-aubergine);
+  --bs-btn-hover-color: var(--ice-silver);
+  --bs-btn-hover-bg: var(--deep-aubergine);
+  --bs-btn-hover-border-color: var(--deep-aubergine);
+  --bs-btn-focus-shadow-rgb: 234, 170, 0;
+  --bs-btn-active-color: var(--ice-silver);
+  --bs-btn-active-bg: var(--deep-aubergine);
+  --bs-btn-active-border-color: var(--deep-aubergine);
+  --bs-btn-disabled-color: var(--deep-aubergine);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--deep-aubergine);
+}
+
+.alert-success {
+  --bs-alert-color: var(--deep-aubergine);
+  --bs-alert-bg: var(--ice-silver);
+  --bs-alert-border-color: var(--deep-aubergine);
+}
+
+.btn {
+  border-radius: 0.55rem;
+  font-weight: 600;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid rgba(58, 15, 52, 0.08) !important;
+  border-radius: 0.9rem;
+  background-color: var(--surface);
+  box-shadow: 0 8px 26px rgba(58, 15, 52, 0.045) !important;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.card:hover {
+  border-color: rgba(234, 170, 0, 0.45) !important;
+  box-shadow: 0 14px 34px rgba(58, 15, 52, 0.08) !important;
+}
+
+.app-shell main .row.align-items-center.g-5 .card {
+  border-top: 3px solid var(--marigold) !important;
+}
+
+.card-body {
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+.form-control,
+.form-select {
+  min-height: 2.75rem;
+  border-color: rgba(58, 15, 52, 0.18);
+  border-radius: 0.55rem;
+  background-color: #FCFDFD;
+}
+
+textarea.form-control {
+  min-height: auto;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--marigold);
+  background-color: #FCFDFD;
+  box-shadow: 0 0 0 0.22rem rgba(234, 170, 0, 0.16);
+}
+
+.form-control::placeholder {
+  color: #8A818A;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--deep-aubergine);
+}
+
+.table thead th {
+  color: var(--muted-aubergine);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+footer.container {
+  border-color: rgba(58, 15, 52, 0.14) !important;
+}
+
+::selection {
+  color: var(--deep-aubergine);
+  background: var(--marigold);
+}
+
+@media (max-width: 575.98px) {
+  body::before {
+    background-position: right -28vw center;
+    background-size: 90vw auto;
+    opacity: 0.035;
+  }
+
+  .app-shell main .row.align-items-center.g-5 > div:first-child {
+    padding-left: 1rem;
+  }
+
+  .app-shell main .row.align-items-center.g-5 h1 {
+    font-size: clamp(2.6rem, 13vw, 3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

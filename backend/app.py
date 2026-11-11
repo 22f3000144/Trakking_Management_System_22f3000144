@@ -12,6 +12,7 @@ from flask_jwt_extended import (
     jwt_required,
 )
 from redis.exceptions import RedisError
+from sqlalchemy import inspect, text
 from sqlalchemy.exc import IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -211,12 +212,31 @@ def profile():
             user.name = name
         if "phone" in data:
             user.phone = str(data["phone"]).strip() or None
+        if "date_of_birth" in data:
+            date_of_birth = data["date_of_birth"]
+            if date_of_birth in (None, ""):
+                user.date_of_birth = None
+            else:
+                try:
+                    user.date_of_birth = date.fromisoformat(str(date_of_birth))
+                except ValueError:
+                    return error("Date of birth must be a valid date.", 400)
+                if user.date_of_birth > date.today():
+                    return error("Date of birth cannot be in the future.", 400)
+        if "blood_group" in data:
+            blood_group = str(data["blood_group"]).strip().upper()
+            valid_blood_groups = {"A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"}
+            if blood_group and blood_group not in valid_blood_groups:
+                return error("Blood group must be a valid ABO/Rh type.", 400)
+            user.blood_group = blood_group or None
         db.session.commit()
     return jsonify({
         "id": user.id,
         "name": user.name,
         "email": user.email,
         "phone": user.phone,
+        "date_of_birth": user.date_of_birth.isoformat() if user.date_of_birth else None,
+        "blood_group": user.blood_group,
         "role": user.role,
         "created_at": user.created_at.isoformat(),
     })
@@ -653,6 +673,12 @@ def seed_admin():
 
 def initialize_database():
     db.create_all()
+    user_columns = {column["name"] for column in inspect(db.engine).get_columns("users")}
+    with db.engine.begin() as connection:
+        if "date_of_birth" not in user_columns:
+            connection.execute(text("ALTER TABLE users ADD COLUMN date_of_birth DATE"))
+        if "blood_group" not in user_columns:
+            connection.execute(text("ALTER TABLE users ADD COLUMN blood_group VARCHAR(3)"))
     seed_admin()
 
 
@@ -661,13 +687,25 @@ _database_initialization_lock = Lock()
 
 @app.before_request
 def ensure_database_initialized():
-    if app.extensions.get("database_initialized"):
-        return
     with _database_initialization_lock:
-        if not app.extensions.get("database_initialized"):
-            with app.app_context():
+        with app.app_context():
+            inspector = inspect(db.engine)
+            existing_tables = set(inspector.get_table_names())
+            required_tables = set(db.metadata.tables)
+            has_profile_columns = (
+                "users" in existing_tables
+                and {"date_of_birth", "blood_group"}
+                <= {column["name"] for column in inspector.get_columns("users")}
+            )
+            if (
+                app.extensions.get("database_initialized")
+                and required_tables <= existing_tables
+                and has_profile_columns
+            ):
+                return
+            else:
                 initialize_database()
-            app.extensions["database_initialized"] = True
+                app.extensions["database_initialized"] = True
 
 
 if __name__ == "__main__":
